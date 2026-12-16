@@ -3,14 +3,18 @@
     var hint = document.createElement('button');
     hint.type = 'button';
     hint.textContent = 'scroll right ' + String.fromCharCode(8594);
-    hint.style.cssText = 'position:fixed;right:24px;bottom:24px;z-index:20;' +
+    hint.style.cssText = 'position:fixed;left:calc(50% + 131px);transform:translateX(-50%);z-index:20;' +
         'background:rgba(255,255,255,0.9);color:#000;border:1px solid #000;border-radius:20px;' +
-        'padding:8px 14px;font:12px Verdana,Arial,sans-serif;cursor:pointer;' +
+        'padding:11px 22px;font:15px Verdana,Arial,sans-serif;cursor:pointer;' +
         'opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s;';
     hint.onclick = function () {
         window.scrollBy({ left: window.innerWidth * 0.7, behavior: 'smooth' });
     };
     function update() {
+        // justo debajo de las imagenes, sin salirse de la ventana
+        var t = document.querySelector('table');
+        var max = window.innerHeight - hint.offsetHeight - 16;
+        hint.style.top = Math.min(t ? t.getBoundingClientRect().bottom + 20 : max, max) + 'px';
         var el = document.scrollingElement || document.documentElement;
         var more = el.scrollWidth - el.clientWidth - el.scrollLeft > 40;
         hint.style.opacity = more ? '1' : '0';
